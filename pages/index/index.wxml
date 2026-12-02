@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">PET STAY · DAILY NOTE</view>
+    <view class="hero-title">今天过得怎么样？</view>
+    <view class="hero-subtitle">用几张照片，把毛孩子的一天分享给家长</view>
+    <view class="date-pill">{{today}}</view>
+  </view>
+
+  <view class="card photo-card">
+    <view class="section-heading">
+      <view><view class="section-title">今日照片</view><view class="section-hint">选择 3 张，照片会自动保存到云端</view></view>
+      <view class="count">{{photoCount}} / 3</view>
+    </view>
+    <view class="photo-grid">
+      <block wx:for="{{photos}}" wx:key="index">
+        <view class="photo-slot" bindtap="choosePhoto" data-index="{{index}}">
+          <image wx:if="{{item.path}}" class="photo" src="{{item.path}}" mode="aspectFill" />
+          <view wx:if="{{item.path}}" class="uploaded-tag">{{item.uploading ? '上传中' : (item.fileID ? '已上云' : '待上传')}}</view>
+          <view wx:if="{{!item.path}}" class="add-photo"><view class="plus">＋</view><view>添加照片</view></view>
+        </view>
+      </block>
+    </view>
+    <view class="cloud-note"><view class="cloud-dot"></view>照片将上传至微信云开发，不只保存在手机</view>
+  </view>
+
+  <view class="card form-card">
+    <view class="section-title">毛孩子信息</view>
+    <view class="field-label">宠物名字</view>
+    <input class="name-input" placeholder="例如：奶糖" maxlength="20" value="{{petName}}" bindinput="onNameInput" />
+    <view class="field-label status-label">今天的状态</view>
+    <textarea class="status-input" placeholder="记录今天的吃饭、玩耍、休息情况，分享给家长吧…" maxlength="180" value="{{status}}" bindinput="onStatusInput" />
+    <view class="word-count">{{status.length}} / 180</view>
+  </view>
+
+  <button class="primary-button" bindtap="generateReport" loading="{{generating}}" disabled="{{generating}}">{{generating ? '正在生成…' : '生成日报'}}</button>
+  <view class="privacy-hint">照片仅用于生成日报，请确认已获得宠物家长的分享许可</view>
+
+  <view wx:if="{{reportPath}}" class="card result-card">
+    <view class="result-heading"><view><view class="section-title">日报已生成</view><view class="section-hint">长按图片也可以保存或分享</view></view><view class="success-mark">✓</view></view>
+    <image class="report-image" src="{{reportPath}}" mode="widthFix" show-menu-by-longpress="true" />
+    <button class="save-button" bindtap="saveToAlbum">保存到相册</button>
+  </view>
+
+  <view class="footer">用心照顾每一天 · {{today}}</view>
+  <canvas canvas-id="reportCanvas" class="hidden-canvas" width="750" height="1200"></canvas>
+</view>

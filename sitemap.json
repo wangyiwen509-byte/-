@@ -1,0 +1,4 @@
+{
+  "desc": "宠物寄养日报生成器页面配置",
+  "rules": [{ "action": "allow", "page": "pages/index/index" }]
+}

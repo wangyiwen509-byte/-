@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "navigationBarTitleText": "寄养日报",
+    "navigationBarBackgroundColor": "#F8F5F0",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F5F0"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}
